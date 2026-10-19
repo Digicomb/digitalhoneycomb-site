@@ -16,6 +16,10 @@ Astro site for Digital Honeycomb, built on the same structure as missional.io.
 
 ## Contact form
 
-The "Start a conversation" form inserts into `digicomb_contact_requests` in the shared Digicomb Supabase project (also used by missional.io, which owns the keep-alive job). The public key can insert but not read. A database trigger emails each request through Resend, with the visitor as reply-to.
+The "Start a conversation" form inserts into `digicomb_contact_requests` in the shared Digicomb Supabase project (also used by missional.io). The public key can insert but not read. A database trigger emails each request through Resend, with the visitor as reply-to.
 
 Setup: run `supabase/migrations/001_digicomb_contact_requests.sql` in the Supabase SQL Editor, then create the two Vault secrets listed in it.
+
+## Supabase keep-alive
+
+`.github/workflows/supabase-keepalive.yml` writes a heartbeat to the shared Digicomb project daily at 21:43 UTC, so the free-tier project never pauses. Digicomb/missional-site runs the same job at 09:17 UTC as a backup. The `keep_alive()` function and `keep_alive_heartbeat` table are defined in missional-site's `supabase/migrations/003_keepalive_heartbeat.sql`.
