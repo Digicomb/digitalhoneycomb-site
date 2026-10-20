@@ -22,4 +22,4 @@ Setup: run `supabase/migrations/001_digicomb_contact_requests.sql` in the Supaba
 
 ## Supabase keep-alive
 
-`.github/workflows/supabase-keepalive.yml` writes a heartbeat to the shared Digicomb project daily at 21:43 UTC, so the free-tier project never pauses. Digicomb/missional-site runs the same job at 09:17 UTC as a backup. The `keep_alive()` function and `keep_alive_heartbeat` table are defined in missional-site's `supabase/migrations/003_keepalive_heartbeat.sql`.
+`.github/workflows/supabase-keepalive.yml` writes a heartbeat to the shared Digicomb project every 6 hours (03:43, 09:43, 15:43, 21:43 UTC), so the free-tier project never pauses. Digicomb/missional-site runs the same job 3 hours offset as a backup. The `keep_alive()` function and `keep_alive_heartbeat` table are defined in missional-site's `supabase/migrations/003_keepalive_heartbeat.sql` and `004_fix_keepalive_ambiguous_source.sql`.

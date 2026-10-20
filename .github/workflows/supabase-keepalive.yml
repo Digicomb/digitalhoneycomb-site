@@ -1,13 +1,15 @@
 name: Supabase keep-alive
 
 # Free-tier Supabase projects pause after 7 days without activity.
-# This writes a heartbeat row in the shared Digicomb project once a day.
+# This writes a heartbeat row in the shared Digicomb project every 6 hours.
 # A second copy runs from Digicomb/missional-site at a different time,
 # so one repo's skipped or delayed schedule can't let the project pause.
+# GitHub's schedules are best effort (runs are often late or skipped), hence the
+# frequency: either repo alone gives several attempts a day.
 
 on:
   schedule:
-    - cron: '43 21 * * *' # Daily, 21:43 UTC
+    - cron: '43 3-23/6 * * *' # Every 6 hours at :43 (03:43, 09:43, 15:43, 21:43 UTC)
   workflow_dispatch:
 
 permissions:
