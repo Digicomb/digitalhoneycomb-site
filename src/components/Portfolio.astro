@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import jnesectech from '../assets/portfolio/jnesectech.jpg';
+import dreamdrivenmoney from '../assets/portfolio/dreamdrivenmoney.jpg';
+import myhostadvantage from '../assets/portfolio/myhostadvantage.jpg';
+import cowboycountryhome from '../assets/portfolio/cowboycountryhome.jpg';
+
+// Snapshots are refreshed with scripts/make-portfolio-shots.mjs.
+// Leave out `url` to show a project without linking to it.
+const projects: { title: string; kind: string; body: string; image: ImageMetadata; alt: string; url?: string }[] = [
+	{
+		title: 'JNE Security and Technology',
+		kind: 'Security and IT company',
+		body: 'A Louisville security and IT company serving homes and businesses. We rebuilt its aging WordPress site as a fast, focused one-page site with new branding and a quote request form.',
+		image: jnesectech,
+		alt: 'JNE Security and Technology homepage: "Protection for the people and places that matter most."',
+		url: 'https://jnesectech.com/',
+	},
+	{
+		title: 'Dream Driven Money',
+		kind: 'Financial coaching',
+		body: "Financial coach Jennifer Orr's site for individuals, couples and small businesses. A calm mountain-sunrise design leads visitors to a free discovery call.",
+		image: dreamdrivenmoney,
+		alt: 'Dream Driven Money homepage: "Make peace with your money. Make room for your dreams."',
+		url: 'https://www.dreamdrivenmoney.com/',
+	},
+	{
+		title: 'MyHostAdvantage',
+		kind: 'Managed WordPress hosting',
+		body: 'Our own hosting brand for small businesses: one plan, one price, with backups, security and uptime monitoring included. We designed the brand, the site and the sign-up system behind it.',
+		image: myhostadvantage,
+		alt: 'MyHostAdvantage homepage: "Your WordPress site, handled."',
+		url: 'https://myhostadvantage.com/',
+	},
+	{
+		title: 'Cowboy Country Home',
+		kind: 'Interactive trip map',
+		body: 'A personal project: an interactive map for a winter drive from Wyoming to Indiana, with an old-western map style, wind and sun-glare warnings, and check-ins along the way.',
+		image: cowboycountryhome,
+		alt: 'Old-western style map of a driving route heading east from Pinedale, Wyoming',
+	},
+];
+---
+
+<div class="projects">
+	{
+		projects.map((p) => (
+			<article class="project">
+				<Image src={p.image} alt={p.alt} widths={[400, 640, 1024]} sizes="(max-width: 760px) 100vw, 540px" />
+				<div class="project-body">
+					<span class="project-kind">{p.kind}</span>
+					<h3>{p.title}</h3>
+					<p>{p.body}</p>
+					{p.url && (
+						<a href={p.url} target="_blank" rel="noopener" aria-label={`Visit ${p.title} (opens in a new tab)`}>
+							{new URL(p.url).hostname.replace('www.', '')} &rarr;
+						</a>
+					)}
+				</div>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 24px;
+	}
+
+	.project {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		overflow: hidden;
+	}
+
+	.project img {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.project-body {
+		padding: 24px 28px 28px;
+	}
+
+	.project-kind {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--muted);
+	}
+
+	.project h3 {
+		margin: 4px 0 8px;
+	}
+
+	.project p {
+		color: var(--muted);
+	}
+
+	.project p:last-child {
+		margin: 0;
+	}
+
+	.project a {
+		font-weight: 600;
+	}
+
+	@media (max-width: 760px) {
+		.projects {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

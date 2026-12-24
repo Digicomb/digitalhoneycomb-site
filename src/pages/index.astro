@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import HexCluster from '../components/HexCluster.astro';
+import Portfolio from '../components/Portfolio.astro';
 import ContactForm from '../components/ContactForm.astro';
 
 const services = [
@@ -164,6 +165,17 @@ const stages = [
 						))
 					}
 				</ol>
+			</div>
+		</section>
+
+		<section class="section" id="work">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow">Our work</span>
+					<h2>A few things we've built</h2>
+					<p class="lead">Recent sites we designed, built and launched, from client work to our own projects.</p>
+				</div>
+				<Portfolio />
 			</div>
 		</section>
 
